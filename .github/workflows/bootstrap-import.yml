@@ -4,7 +4,7 @@ on:
   push:
     branches: [main]
     paths:
-      - ".bootstrap/ComputeRoutingNetwork-public-bootstrap.zip"
+      - ".bootstrap/READY"
 
 permissions:
   contents: write
@@ -17,18 +17,19 @@ jobs:
         with:
           fetch-depth: 0
 
-      - name: Verify bootstrap archive
+      - name: Reassemble and verify bootstrap archive
         shell: bash
         run: |
           set -euo pipefail
-          echo "6f62c853a85ad6be77bcb6dde07bdaf4179377ea22c57551d020ac8aacad7677  .bootstrap/ComputeRoutingNetwork-public-bootstrap.zip" | sha256sum -c -
+          cat .bootstrap/archive.b64.part-* | base64 -d > /tmp/crn-public.zip
+          echo "6f62c853a85ad6be77bcb6dde07bdaf4179377ea22c57551d020ac8aacad7677  /tmp/crn-public.zip" | sha256sum -c -
 
       - name: Expand reviewed public tree
         shell: bash
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          unzip -q .bootstrap/ComputeRoutingNetwork-public-bootstrap.zip -d "$tmp"
+          unzip -q /tmp/crn-public.zip -d "$tmp"
           test -f "$tmp/Cargo.toml"
           test -f "$tmp/README.md"
           test -f "$tmp/docs/INVARIANTS.md"
