@@ -1,0 +1,52 @@
+name: Bootstrap public source import
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".bootstrap/ComputeRoutingNetwork-public-bootstrap.zip"
+
+permissions:
+  contents: write
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Verify bootstrap archive
+        shell: bash
+        run: |
+          set -euo pipefail
+          echo "6f62c853a85ad6be77bcb6dde07bdaf4179377ea22c57551d020ac8aacad7677  .bootstrap/ComputeRoutingNetwork-public-bootstrap.zip" | sha256sum -c -
+
+      - name: Expand reviewed public tree
+        shell: bash
+        run: |
+          set -euo pipefail
+          tmp="$(mktemp -d)"
+          unzip -q .bootstrap/ComputeRoutingNetwork-public-bootstrap.zip -d "$tmp"
+          test -f "$tmp/Cargo.toml"
+          test -f "$tmp/README.md"
+          test -f "$tmp/docs/INVARIANTS.md"
+          test -f "$tmp/docs/HARDWARE_STATUS.md"
+          test -f "$tmp/firmware/baremetal-x86_64/runtime/boot.S"
+          rsync -a "$tmp/" ./
+          rm -rf .bootstrap
+
+      - name: Commit imported source
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Nothing to import"
+            exit 0
+          fi
+          git commit -m "feat: import v0.1-alpha.3.19 public source"
+          git push origin HEAD:main
