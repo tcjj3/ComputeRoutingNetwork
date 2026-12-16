@@ -21,15 +21,15 @@ jobs:
         shell: bash
         run: |
           set -euo pipefail
-          cat .bootstrap/archive.b64.part-* | base64 -d > /tmp/crn-public.zip
-          echo "6f62c853a85ad6be77bcb6dde07bdaf4179377ea22c57551d020ac8aacad7677  /tmp/crn-public.zip" | sha256sum -c -
+          cat .bootstrap/archive.b64.part-* | base64 -d > /tmp/crn-public.tar.xz
+          echo "9998b23b55442a7e8683dbca871754e8ca7810ffc96fc3c43c8f0a6c12261145  /tmp/crn-public.tar.xz" | sha256sum -c -
 
       - name: Expand reviewed public tree
         shell: bash
         run: |
           set -euo pipefail
           tmp="$(mktemp -d)"
-          unzip -q /tmp/crn-public.zip -d "$tmp"
+          tar -xJf /tmp/crn-public.tar.xz -C "$tmp"
           test -f "$tmp/Cargo.toml"
           test -f "$tmp/README.md"
           test -f "$tmp/docs/INVARIANTS.md"
