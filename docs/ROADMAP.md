@@ -17,6 +17,15 @@
 - [x] alpha.3.10: reducer + epoch + authoritative reservation + CPU stage + commit inside the freestanding ELF
 - [x] alpha.3.11: multi-core bare-metal CPU worker pool
 - [x] alpha.3.12: platform-neutral StageExecutor boundary over the proven CPU pool
+- [x] alpha.3.13: GA10x executor probe + CPU fallback chain; real GA106M identification
+- [x] alpha.3.14: pinned GA10x R610/GMMU substrate
+- [x] alpha.3.15: reversible GA10x write gate on target hardware
+- [x] alpha.3.15.1: real-hardware GOP diagnostic mirror
+- [x] alpha.3.16: GA10x/GA106M firmware preflight
+- [x] alpha.3.17: GA106M FWSEC descriptor discovery
+- [x] alpha.3.18: GA106M FWSEC launch plan / real fuse-signature selection
+- [x] alpha.3.19: GA106M FWSEC-FRTS launch-image preparation; last confirmed hardware-tested milestone
+- [ ] alpha.3.20: FWSEC/Falcon execution boundary — development suspended before completion; see [resume state](RESUME.md)
 - [ ] alpha.4: queue-aware cost + anti-herd routing
 - [ ] alpha.5: object-aware routing simulator
 - [ ] alpha.6: limited lookahead + region compiler
