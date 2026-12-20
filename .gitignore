@@ -1,0 +1,7 @@
+/target
+*.swp
+.DS_Store
+
+third_party/llm.asm/upstream/
+
+/firmware/baremetal-x86_64/runtime/build/

@@ -1,0 +1,8 @@
+[package]
+name = "crn-executor"
+version = "0.1.0-alpha.3.13"
+edition = "2021"
+rust-version = "1.63"
+
+[dependencies]
+crn-types = { path = "../crn-types" }

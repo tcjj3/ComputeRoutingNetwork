@@ -1,0 +1,16 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/crn-types",
+    "crates/crn-boot-abi",
+    "crates/crn-core",
+    "crates/crn-planner",
+    "crates/crn-resources",
+    "crates/crn-executor",
+    "crates/crn-runtime-core",
+    "crates/crn-baremetal-bridge",
+    "crates/crn-simulator",
+]
+
+[profile.release]
+panic = "abort"

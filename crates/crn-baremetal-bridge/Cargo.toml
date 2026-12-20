@@ -1,0 +1,18 @@
+[package]
+name = "crn-baremetal-bridge"
+version = "0.1.0-alpha.3.14"
+edition = "2021"
+rust-version = "1.63"
+
+[lib]
+crate-type = ["staticlib"]
+
+[features]
+baremetal-oom-handler = []
+
+[dependencies]
+crn-runtime-core = { path = "../crn-runtime-core" }
+crn-types = { path = "../crn-types" }
+crn-core = { path = "../crn-core" }
+crn-resources = { path = "../crn-resources" }
+crn-executor = { path = "../crn-executor" }

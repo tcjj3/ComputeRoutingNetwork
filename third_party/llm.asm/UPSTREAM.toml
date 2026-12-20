@@ -1,0 +1,23 @@
+name = "llm.asm"
+repository = "https://github.com/alesha-pro/llm.asm"
+revision = "80a76a9ee98e80dba5aaa426b2b756d37f1a7ec5"
+license = "MIT"
+
+# The CRN repository does not duplicate the upstream source tree at alpha.3.4.
+# Bare-metal integration must use this pinned revision (or an explicitly reviewed update).
+
+# Network substrate reviewed separately for alpha.3.7.
+network_reference_revision = "094b7ad6df33294cef7c4dde42788f6a184f21ab"
+network_reference_paths = ["shared/net/drivers/virtio_net.asm", "shared/net/README.md"]
+
+# Alpha.3.8 links these files unchanged from the primary pinned revision.
+network_adoption_revision = "80a76a9ee98e80dba5aaa426b2b756d37f1a7ec5"
+network_adoption_paths = ["shared/net/netstack.asm", "shared/net/dhcp.asm"]
+
+# Alpha.3.14 links these exact hardware-independent GA10x primitives unchanged.
+ga10x_substrate_revision = "80a76a9ee98e80dba5aaa426b2b756d37f1a7ec5"
+ga10x_substrate_paths = [
+  "00-engine/baremetal/drivers/nvidia_ga10x/r610_rpc.asm",
+  "00-engine/baremetal/drivers/nvidia_ga10x/r610_structs.inc",
+  "00-engine/baremetal/drivers/nvidia_ga10x/gmmu_v2.asm",
+]
