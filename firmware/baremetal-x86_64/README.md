@@ -86,3 +86,30 @@ never writes PCI configuration space. This is a visibility milestone only.
 ## SMP bring-up (alpha.3.6)
 
 The runtime reuses the pinned llm.asm SMP shape: validated MADT enumeration, xAPIC MMIO, a position-independent trampoline copied to physical `0x8000`, targeted INIT-SIPI-SIPI, private AP stacks, and atomic online accounting. APs are deliberately parked after initialization; no CRN work is dispatched in this milestone.
+
+
+## Current dedicated-hardware frontier (alpha.3.19)
+
+The dedicated-hardware line continued beyond the early UEFI/ACPI/SMP milestones
+through the GA10x/GA106M bring-up sequence documented in
+[`docs/ROADMAP.md`](../../docs/ROADMAP.md).
+
+The last confirmed hardware-tested milestone is **v0.1-alpha.3.19** on the
+project's RTX 3060 Laptop GPU (GA106M). At that boundary CRN had:
+
+- identified the real GA106M and BAR0/PMC state;
+- exercised the reversible PCI command write gate and restored the original command;
+- completed firmware preflight and VBIOS/FWSEC descriptor discovery;
+- selected the real fuse-compatible RSA-3K signature;
+- computed the WPR2/FRTS layout;
+- staged and patched the FWSEC-FRTS launch image in ordinary RAM; and
+- returned `PREP STATUS=FF / REASON=0` on the target hardware.
+
+Alpha.3.19 deliberately stops **before** Falcon reset, DMA or firmware
+execution. See [`docs/ALPHA3_19.md`](../../docs/ALPHA3_19.md) for the exact
+milestone boundary.
+
+Development was suspended while transitioning to alpha.3.20. The preserved
+restart procedure and evidence boundaries are recorded in
+[`docs/RESUME.md`](../../docs/RESUME.md) and
+[`DEVELOPMENT_PAUSE.md`](../../DEVELOPMENT_PAUSE.md).
